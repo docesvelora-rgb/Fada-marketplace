@@ -1,0 +1,434 @@
+
+
+```html
+<!DOCTYPE html>
+<html lang="pt-MZ">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#1E1B4B">
+<meta name="description" content="Fada Marketplace - O Toque de Mágica que o Seu Negócio Precisava!">
+<meta property="og:title" content="Fada Marketplace ✨">
+<title>Fada Marketplace ✨</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#6B21A8;--secondary:#D946EF;--gold:#F59E0B;--dark:#1E1B4B;--darker:#0F0D2A;--success:#10B981;--danger:#EF4444;--glass:rgba(255,255,255,0.08);--glass-border:rgba(255,255,255,0.1)}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',system-ui,sans-serif;background:linear-gradient(135deg,var(--darker) 0%,var(--dark) 50%,#312E81 100%);min-height:100vh;color:#fff;overflow-x:hidden}
+@keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes sparkle{0%,100%{opacity:0;transform:scale(0)}50%{opacity:1;transform:scale(1)}}
+.fade-in{animation:fadeIn .5s ease-out}.float{animation:float 3s ease-in-out infinite}
+.app-container{max-width:480px;margin:0 auto;min-height:100vh;position:relative}
+.page{display:none;animation:fadeIn .4s ease-out;padding-bottom:80px}
+.page.active{display:block}
+#splashScreen{position:fixed;inset:0;z-index:9999;background:linear-gradient(135deg,var(--darker) 0%,var(--dark) 50%,#4C1D95 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .8s ease-out}
+#splashScreen.hidden{opacity:0;pointer-events:none}
+.splash-logo{font-size:48px;font-weight:900;margin-bottom:16px}
+.splash-logo span{background:linear-gradient(90deg,var(--gold),var(--secondary),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.splash-tagline{color:#C4B5FD;font-size:14px;text-align:center;padding:0 40px;line-height:1.6}
+.splash-loader{width:48px;height:48px;border:3px solid rgba(217,70,239,.2);border-top-color:var(--secondary);border-radius:50%;animation:spin 1s linear infinite;margin-top:32px}
+.sparkles{position:absolute;width:100%;height:100%;pointer-events:none;overflow:hidden}
+.sparkle{position:absolute;width:4px;height:4px;background:var(--gold);border-radius:50%;animation:sparkle 2s infinite}
+.header{position:sticky;top:0;z-index:100;background:rgba(30,27,75,.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--glass-border);padding:12px 16px;display:flex;align-items:center;justify-content:space-between}
+.header-logo{font-size:20px;font-weight:800}
+.header-logo span{background:linear-gradient(90deg,var(--gold),var(--secondary));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.header-actions{display:flex;gap:12px;align-items:center}
+.header-btn{width:40px;height:40px;border-radius:12px;background:var(--glass);border:1px solid var(--glass-border);display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer;color:#fff;position:relative}
+.header-btn .badge{position:absolute;top:-4px;right:-4px;background:var(--danger);color:#fff;font-size:10px;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700}
+.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:rgba(30,27,75,.9);backdrop-filter:blur(20px);border-top:1px solid var(--glass-border);display:flex;justify-content:space-around;padding:8px 0 20px;z-index:100}
+.nav-item{display:flex;flex-direction:column;align-items:center;gap:4px;padding:4px 12px;cursor:pointer;color:#A78BFA;font-size:11px;font-weight:500;transition:all .3s;border:none;background:none}
+.nav-item.active{color:var(--secondary)}.nav-icon{font-size:24px;transition:all .3s}
+.card{background:var(--glass);backdrop-filter:blur(20px);border:1px solid var(--glass-border);border-radius:20px;padding:20px;margin:12px 16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 24px;border-radius:14px;font-size:14px;font-weight:700;border:none;cursor:pointer;transition:all .3s;width:100%}
+.btn-primary{background:linear-gradient(90deg,var(--secondary),var(--primary));color:#fff;box-shadow:0 4px 20px rgba(217,70,239,.3)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 6px 30px rgba(217,70,239,.5)}
+.btn-gold{background:linear-gradient(90deg,var(--gold),#F97316);color:#fff}
+.btn-outline{background:transparent;border:2px solid var(--glass-border);color:#fff}
+.btn-success{background:linear-gradient(90deg,var(--success),#059669);color:#fff}
+.btn-danger{background:linear-gradient(90deg,var(--danger),#DC2626);color:#fff}
+.btn-sm{padding:10px 16px;font-size:13px;width:auto}
+.form-group{margin-bottom:16px}.form-label{display:block;font-size:13px;font-weight:600;color:#C4B5FD;margin-bottom:6px}
+.form-input,.form-select,.form-textarea{width:100%;padding:14px 16px;background:rgba(0,0,0,.2);border:2px solid var(--glass-border);border-radius:14px;color:#fff;font-size:14px;font-family:inherit}
+.form-input:focus,.form-select:focus,.form-textarea:focus{outline:none;border-color:var(--secondary);box-shadow:0 0 0 3px rgba(217,70,239,.1)}
+.form-input::placeholder{color:#6B7280}
+.form-textarea{min-height:100px;resize:vertical}
+.search-bar{display:flex;align-items:center;gap:12px;background:rgba(0,0,0,.2);border:2px solid var(--glass-border);border-radius:16px;padding:12px 16px;margin:12px 16px}
+.search-bar input{flex:1;background:none;border:none;color:#fff;font-size:14px;font-family:inherit;outline:none}
+.search-bar input::placeholder{color:#6B7280}
+.categories-scroll{display:flex;gap:12px;overflow-x:auto;padding:8px 16px;scrollbar-width:none}
+.categories-scroll::-webkit-scrollbar{display:none}
+.category-chip{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 16px;min-width:80px;background:var(--glass);border:1px solid var(--glass-border);border-radius:16px;cursor:pointer;transition:all .3s}
+.category-chip:hover,.category-chip.active{background:linear-gradient(135deg,var(--secondary),var(--primary));border-color:transparent;transform:translateY(-2px)}
+.category-chip .icon{font-size:28px}
+.products-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:0 16px}
+.product-card{background:var(--glass);border:1px solid var(--glass-border);border-radius:20px;overflow:hidden;cursor:pointer;transition:all .3s}
+.product-card:hover{transform:translateY(-4px);box-shadow:0 12px 40px rgba(0,0,0,.3)}
+.product-image{width:100%;height:160px;background:linear-gradient(135deg,#312E81,#4C1D95);display:flex;align-items:center;justify-content:center;font-size:48px;position:relative}
+.product-price{font-size:18px;font-weight:800;color:var(--gold)}
+.modal-overlay{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.8);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:20px}
+.modal-overlay.active{display:flex}
+.modal{background:linear-gradient(135deg,var(--dark),#312E81);border:1px solid var(--glass-border);border-radius:24px;padding:24px;width:100%;max-width:420px;max-height:90vh;overflow-y:auto}
+.modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.modal-title{font-size:20px;font-weight:800}
+.modal-close{background:none;border:none;color:#A78BFA;font-size:24px;cursor:pointer}
+.toast-container{position:fixed;top:80px;left:50%;transform:translateX(-50%);z-index:2000;display:flex;flex-direction:column;gap:8px;width:90%;max-width:400px;pointer-events:none}
+.toast{background:var(--glass);backdrop-filter:blur(20px);border:1px solid var(--glass-border);border-radius:16px;padding:16px;display:flex;align-items:center;gap:12px;pointer-events:all}
+.empty-state{text-align:center;padding:60px 20px}
+.empty-state .icon{font-size:64px;margin-bottom:16px;opacity:.5}
+.empty-state h3{font-size:18px;font-weight:700;margin-bottom:8px}
+.tabs{display:flex;gap:4px;background:rgba(0,0,0,.2);border-radius:14px;padding:4px;margin:0 16px 16px}
+.tab{flex:1;padding:10px;border-radius:12px;border:none;background:none;color:#A78BFA;font-size:13px;font-weight:600;cursor:pointer}
+.tab.active{background:linear-gradient(90deg,var(--secondary),var(--primary));color:#fff}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.stat-item{background:rgba(0,0,0,.2);border-radius:16px;padding:16px;text-align:center}
+.stat-number{font-size:24px;font-weight:800;color:var(--secondary)}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:700}
+.badge-gold{background:rgba(245,158,11,.2);color:var(--gold)}
+.badge-success{background:rgba(16,185,129,.2);color:var(--success)}
+</style>
+</head>
+<body>
+
+<div id="splashScreen">
+<div class="sparkles" id="sparkles"></div>
+<div class="splash-logo float"><span>✨ Fada</span></div>
+<div class="splash-tagline"><strong style="color:var(--gold);font-size:18px">Marketplace</strong><br><br>O Toque de Mágica que o Seu Negócio Precisava!<br><span style="opacity:.7">Compre e Venda Localmente</span></div>
+<div class="splash-loader"></div>
+</div>
+
+<div class="app-container">
+<header class="header" id="mainHeader" style="display:none">
+<div class="header-logo"><span>✨ Fada</span></div>
+<div class="header-actions">
+<button class="header-btn" onclick="showNotifications()">🔔</button>
+<button class="header-btn" onclick="toggleMenu()">☰</button>
+</div>
+</header>
+
+<!-- HOME PAGE -->
+<div class="page active" id="pageHome">
+<div style="padding:20px 16px">
+<h1 style="font-size:24px;font-weight:800">Olá! 👋</h1>
+<p style="color:#A78BFA;font-size:14px">O que você quer comprar hoje?</p>
+</div>
+<div class="search-bar"><span>🔍</span><input type="text" placeholder="Pesquisar..." id="searchInput" onkeyup="searchProducts(this.value)"></div>
+<div class="categories-scroll hide-scrollbar">
+<div class="category-chip active" onclick="filterCategory('all')"><span class="icon">✨</span></div>
+<div class="category-chip" onclick="filterCategory('product')"><span class="icon">📦</span></div>
+<div class="category-chip" onclick="filterCategory('service')"><span class="icon">🔧</span></div>
+</div>
+<div class="products-grid" id="productsGrid"></div>
+<div class="empty-state" id="emptyState" style="display:none">
+<div class="icon">🔮</div>
+<h3>Nenhum anúncio encontrado</h3>
+</div>
+</div>
+
+<!-- DISCOVER PAGE -->
+<div class="page" id="pageDiscover">
+<div style="padding:20px 16px"><h1 style="font-size:24px;font-weight:800">🔍 Descobrir</h1></div>
+<div class="products-grid" id="discoverGrid"></div>
+</div>
+
+<!-- SELL PAGE -->
+<div class="page" id="pageSell">
+<div id="sellLoginPrompt">
+<div style="padding:40px 16px;text-align:center">
+<div style="font-size:64px;margin-bottom:16px">🏪</div>
+<h2 style="font-size:22px;font-weight:800">Quer vender?</h2>
+<button class="btn btn-primary" onclick="showModal('registerModal')">Criar Conta</button>
+<button class="btn btn-outline" style="margin-top:12px" onclick="showModal('loginModal')">Entrar</button>
+</div>
+</div>
+<div id="sellDashboard" style="display:none">
+<div style="padding:16px">
+<div class="card">
+<div style="font-size:20px;font-weight:800;color:var(--gold)">Meu Dashboard</div>
+<div class="stats-grid">
+<div class="stat-item"><div class="stat-number" id="statListings">0</div><div>Anúncios</div></div>
+<div class="stat-item"><div class="stat-number" id="statViews">0</div><div>Views</div></div>
+<div class="stat-item"><div class="stat-number" id="statClicks">0</div><div>Contatos</div></div>
+</div>
+<button class="btn btn-primary" onclick="showModal('createProductModal')">Criar Anúncio</button>
+</div>
+</div>
+</div>
+</div>
+
+<!-- PLANS PAGE -->
+<div class="page" id="pagePlans">
+<div style="padding:20px 16px">
+<h1 style="font-size:24px;font-weight:800">⭐ Planos</h1>
+</div>
+<div style="padding:0 16px">
+<div class="card" style="text-align:center">
+<div style="font-size:20px;font-weight:800;margin-bottom:8px">Fada Grátis</div>
+<div style="font-size:32px;font-weight:900;color:var(--gold)">0 MT</div>
+<button class="btn btn-outline" style="margin-top:12px">Atual</button>
+</div>
+<div class="card" style="text-align:center;margin-top:12px">
+<div style="font-size:20px;font-weight:800;margin-bottom:8px">Fada Básica</div>
+<div style="font-size:32px;font-weight:900;color:var(--gold)">150 MT</div>
+<button class="btn btn-primary" style="margin-top:12px" onclick="startPayment('basica',150)">Escolher</button>
+</div>
+</div>
+</div>
+
+<!-- PROFILE PAGE -->
+<div class="page" id="pageProfile">
+<div style="padding:20px 16px"><h1 style="font-size:24px;font-weight:800">👤 Perfil</h1></div>
+<div id="profileGuest">
+<div class="empty-state">
+<div class="icon">👋</div>
+<h3>Entre na sua conta</h3>
+<button class="btn btn-primary" style="margin-top:16px" onclick="showModal('loginModal')">Entrar</button>
+</div>
+</div>
+<div id="profileLogged" style="display:none">
+<div class="card" style="text-align:center">
+<h3 id="profileName">--</h3>
+<button class="btn btn-danger" style="margin-top:12px" onclick="logout()">Sair</button>
+</div>
+</div>
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav" id="bottomNav" style="display:none">
+<button class="nav-item active" onclick="showPage('pageHome')"><span class="nav-icon">🏠</span></button>
+<button class="nav-item" onclick="showPage('pageDiscover')"><span class="nav-icon">🔍</span></button>
+<button class="nav-item" onclick="showPage('pageSell')"><span class="nav-icon">🏪</span></button>
+<button class="nav-item" onclick="showPage('pagePlans')"><span class="nav-icon">⭐</span></button>
+<button class="nav-item" onclick="showPage('pageProfile')"><span class="nav-icon">👤</span></button>
+</nav>
+
+</div>
+
+<!-- MODALS -->
+<div class="modal-overlay" id="loginModal">
+<div class="modal">
+<div class="modal-header"><h3 class="modal-title">🔐 Entrar</h3><button class="modal-close" onclick="hideModal('loginModal')">✕</button></div>
+<form onsubmit="handleLogin(event)">
+<div class="form-group"><label class="form-label">E-mail</label><input type="email" class="form-input" id="loginEmail" required></div>
+<div class="form-group"><label class="form-label">Senha</label><input type="password" class="form-input" id="loginPassword" required></div>
+<button type="submit" class="btn btn-primary">Entrar</button>
+</form>
+</div>
+</div>
+
+<div class="modal-overlay" id="registerModal">
+<div class="modal">
+<div class="modal-header"><h3 class="modal-title">🚀 Criar Conta</h3><button class="modal-close" onclick="hideModal('registerModal')">✕</button></div>
+<form onsubmit="handleRegister(event)">
+<div class="form-group"><label class="form-label">Nome</label><input type="text" class="form-input" id="regName" required></div>
+<div class="form-group"><label class="form-label">E-mail</label><input type="email" class="form-input" id="regEmail" required></div>
+<div class="form-group"><label class="form-label">Telemóvel</label><input type="tel" class="form-input" id="regPhone" required></div>
+<div class="form-group"><label class="form-label">Negócio</label><input type="text" class="form-input" id="regBusiness" required></div>
+<div class="form-group"><label class="form-label">Cidade</label><input type="text" class="form-input" id="regCity" required></div>
+<div class="form-group"><label class="form-label">Senha</label><input type="password" class="form-input" id="regPassword" required></div>
+<button type="submit" class="btn btn-primary">Criar</button>
+</form>
+</div>
+</div>
+
+<div class="modal-overlay" id="createProductModal">
+<div class="modal">
+<div class="modal-header"><h3 class="modal-title">➕ Novo Anúncio</h3><button class="modal-close" onclick="hideModal('createProductModal')">✕</button></div>
+<form onsubmit="handleCreateProduct(event)">
+<div class="form-group"><label class="form-label">Título</label><input type="text" class="form-input" id="prodTitle" required></div>
+<div class="form-group"><label class="form-label">Preço (MT)</label><input type="number" class="form-input" id="prodPrice" required></div>
+<div class="form-group"><label class="form-label">Descrição</label><textarea class="form-textarea" id="prodDesc" required></textarea></div>
+<button type="submit" class="btn btn-primary">Publicar</button>
+</form>
+</div>
+</div>
+
+<div class="modal-overlay" id="paymentModal">
+<div class="modal">
+<div class="modal-header"><h3 class="modal-title">💳 Pagamento</h3><button class="modal-close" onclick="hideModal('paymentModal')">✕</button></div>
+<div id="paymentContent"></div>
+</div>
+</div>
+
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+// Database
+const DB={
+get:k=>{try{return JSON.parse(localStorage.getItem('fada_'+k))||[]}catch(e){return[]}},
+set:(k,v)=>localStorage.setItem('fada_'+k,JSON.stringify(v)),
+add:(k,i)=>{const d=DB.get(k);i.id=Date.now().toString(36);d.push(i);DB.set(k,d);return i},
+update:(k,id,u)=>{const d=DB.get(k),x=d.findIndex(i=>i.id===id);if(x!==-1){d[x]={...d[x],...u};DB.set(k,d);return d[x]}return null},
+delete:(k,id)=>DB.set(k,DB.get(k).filter(i=>i.id!==id))
+};
+
+let currentUser=null;
+
+document.addEventListener('DOMContentLoaded',()=>{
+initSparkles();
+setTimeout(()=>{
+document.getElementById('splashScreen').classList.add('hidden');
+document.getElementById('mainHeader').style.display='flex';
+document.getElementById('bottomNav').style.display='flex';
+checkExistingSession();
+renderProducts();
+},2000);
+});
+
+function initSparkles(){
+const c=document.getElementById('sparkles');
+for(let i=0;i<20;i++){
+const s=document.createElement('div');
+s.className='sparkle';
+s.style.left=Math.random()*100+'%';
+s.style.top=Math.random()*100+'%';
+s.style.animationDelay=Math.random()*2+'s';
+c.appendChild(s);
+}
+}
+
+function showPage(p){
+document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+document.getElementById(p).classList.add('active');
+document.querySelectorAll('.nav-item').forEach(x=>x.classList.remove('active'));
+const m={pageHome:0,pageDiscover:1,pageSell:2,pagePlans:3,pageProfile:4};
+if(m[p]!==undefined)document.querySelectorAll('.nav-item')[m[p]].classList.add('active');
+window.scrollTo(0,0);
+}
+
+function showModal(m){document.getElementById(m).classList.add('active')}
+function hideModal(m){document.getElementById(m).classList.remove('active')}
+
+function showToast(msg){
+const c=document.getElementById('toastContainer');
+const t=document.createElement('div');
+t.className='toast';
+t.innerHTML='<span>'+msg+'</span>';
+c.appendChild(t);
+setTimeout(()=>t.remove(),3000);
+}
+
+function checkExistingSession(){
+const s=localStorage.getItem('fada_session');
+if(s){currentUser=JSON.parse(s);updateUIForUser()}
+}
+
+function handleLogin(e){
+e.preventDefault();
+const em=document.getElementById('loginEmail').value;
+const pw=document.getElementById('loginPassword').value;
+const u=DB.get('users').find(x=>x.email===em&&x.password===pw);
+if(!u){showToast('Credenciais inválidas');return}
+currentUser=u;
+localStorage.setItem('fada_session',JSON.stringify(u));
+hideModal('loginModal');
+updateUIForUser();
+showToast('Bem-vindo!');
+}
+
+function handleRegister(e){
+e.preventDefault();
+const nu=DB.add('users',{
+email:document.getElementById('regEmail').value,
+password:document.getElementById('regPassword').value,
+fullName:document.getElementById('regName').value,
+phone:document.getElementById('regPhone').value,
+businessName:document.getElementById('regBusiness').value,
+city:document.getElementById('regCity').value
+});
+currentUser=nu;
+localStorage.setItem('fada_session',JSON.stringify(nu));
+hideModal('registerModal');
+updateUIForUser();
+showToast('Conta criada!');
+}
+
+function logout(){
+currentUser=null;
+localStorage.removeItem('fada_session');
+updateUIForUser();
+showToast('Saiu da conta');
+showPage('pageHome');
+}
+
+function updateUIForUser(){
+if(currentUser){
+document.getElementById('sellLoginPrompt').style.display='none';
+document.getElementById('sellDashboard').style.display='block';
+document.getElementById('profileGuest').style.display='none';
+document.getElementById('profileLogged').style.display='block';
+document.getElementById('profileName').textContent=currentUser.fullName;
+}else{
+document.getElementById('sellLoginPrompt').style.display='block';
+document.getElementById('sellDashboard').style.display='none';
+document.getElementById('profileGuest').style.display='block';
+document.getElementById('profileLogged').style.display='none';
+}
+}
+
+function renderProducts(){
+const p=DB.get('products');
+const g=document.getElementById('productsGrid');
+if(p.length===0){
+document.getElementById('emptyState').style.display='block';
+g.innerHTML='';
+return;
+}
+document.getElementById('emptyState').style.display='none';
+g.innerHTML=p.map(x=>`<div class="product-card"><div class="product-image">📦</div><div style="padding:12px"><div style="font-weight:600">${x.title}</div><div class="product-price">${x.price} MT</div></div></div>`).join('');
+}
+
+function handleCreateProduct(e){
+e.preventDefault();
+if(!currentUser){showToast('Faça login');showModal('loginModal');return}
+DB.add('products',{
+sellerId:currentUser.id,
+title:document.getElementById('prodTitle').value,
+price:parseFloat(document.getElementById('prodPrice').value),
+description:document.getElementById('prodDesc').value
+});
+hideModal('createProductModal');
+e.target.reset();
+showToast('Anúncio criado!');
+renderProducts();
+}
+
+function searchProducts(t){
+const p=DB.get('products').filter(x=>x.title.toLowerCase().includes(t.toLowerCase()));
+document.getElementById('productsGrid').innerHTML=p.map(x=>`<div class="product-card"><div class="product-image">📦</div><div style="padding:12px"><div style="font-weight:600">${x.title}</div><div class="product-price">${x.price} MT</div></div></div>`).join('');
+}
+
+function filterCategory(c){
+renderProducts();
+}
+
+function startPayment(plan,amount){
+if(!currentUser){showModal('loginModal');return}
+document.getElementById('paymentContent').innerHTML=`
+<div style="text-align:center">
+<div style="font-size:48px">💳</div>
+<h3>${plan} - ${amount} MT</h3>
+<p style="color:#A78BFA;margin:16px 0">Instruções de pagamento</p>
+<div style="background:rgba(0,0,0,.2);padding:16px;border-radius:12px;margin:16px 0">
+<p>Número para transferência: 84XXXXXX</p>
+<p style="margin-top:12px">Valor exato: ${amount} MT</p>
+</div>
+<button class="btn btn-primary" onclick="hideModal('paymentModal');showToast('Pagamento processado!')">Confirmar Pagamento</button>
+</div>`;
+showModal('paymentModal');
+}
+
+function showNotifications(){
+showToast('Você tem 0 notificações');
+}
+
+function toggleMenu(){
+showToast('Menu em desenvolvimento');
+}
+</script>
+
+</body>
+</html>
+```
